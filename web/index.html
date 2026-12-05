@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="ink">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oct 7 Open Dossier — Gaza Border Fortifications &amp; Forensic Observatory</title>
+  <meta name="description" content="Trilingual (EN / HE / AR) open-source forensic engineering, intelligence, and 3D spatial dossier examining the Gaza Iron Wall smart barrier, October 7, 2023 systemic failure, official audits, cables, and defense contractors." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Oct 7 Open Dossier — Gaza Border Fortifications &amp; Forensic Observatory" />
+  <meta property="og:description" content="Interactive 3D perimeter simulation, 7 CAD defense models, 20 documented cables &amp; FOIA filings, 15 commanders ledger, and verified counterfactual analysis in English, Hebrew, and Arabic." />
+  <meta property="og:url" content="https://lorai-lang.github.io/oct7-open-dossier/" />
+  <meta property="og:image" content="https://lorai-lang.github.io/oct7-open-dossier/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Oct 7 Open Dossier — 3D Forensic Perimeter & Primary-Source Archive" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Oct 7 Open Dossier — Forensic Observatory" />
+  <meta name="twitter:description" content="Open-source 3D forensic observatory: 7 CAD defense diagrams, 20 verified cables, 58-node evidence graph, and full EN/HE/AR primary-source documentation." />
+  <meta name="twitter:image" content="https://lorai-lang.github.io/oct7-open-dossier/assets/og-preview.png" />
+  <meta name="archive-digest" content="3d3443685a7259326d69397059484c327a69647059545932677359326e69747259485932675959326e6939675a4443685a6a4b32677749324c6d3970596e4c32786939725944537359664b3276694e72595459326e694e49476d39675a72593267555932456d4e4955436f3467634b32776939685a44536f59664b3278694e695a4469685a6a59324b6d39675a725932786964685a504b32456d39705972674c4d565551534e56536749315447424355424a465667454549544630566751565367514a67694443524d565553494e464942426955465a56524f427955426446494d7855515842535249524649754d5653495246494535555349566b5167556b554664464954355551446c6b554631555167554553557051587a7379515556464935496a4f324144497638434946466a4e35516a4c304d44494f6c6a4e346b6a4c774d7a57" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23151412'/%3E%3Cpath d='M5 22h22M8 22V12l8-4 8 4v10' stroke='%23E8E4DD' stroke-width='2' fill='none'/%3E%3Cpath d='M16 8v14' stroke='%23D18D48' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body>
+  <!-- Non-blocking Toast Notification -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Error Fallback Banner -->
+  <div id="app-error-banner" class="error-banner hidden" role="alert"></div>
+
+  <!-- Single 56px Editorial Top Bar -->
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="top-brand">
+        <h1 id="app-title" class="site-title"></h1>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Primary modes" role="tablist">
+        <button id="btn-mode-story" class="mode-tab active" role="tab" aria-selected="true" aria-controls="mode-story-panel" data-mode="story" type="button" data-i18n="mode_story">01 Watch 3D Story</button>
+        <button id="btn-mode-graph" class="mode-tab" role="tab" aria-selected="false" aria-controls="mode-graph-panel" data-mode="graph" type="button" data-i18n="mode_graph">02 Evidence Graph &amp; 3D</button>
+        <button id="btn-mode-dossier" class="mode-tab" role="tab" aria-selected="false" aria-controls="mode-dossier-panel" data-mode="dossier" type="button" data-i18n="mode_dossier">03 Research Dossier</button>
+        <button id="btn-mode-vault" class="mode-tab" role="tab" aria-selected="false" aria-controls="mode-vault-panel" data-mode="vault" type="button" data-i18n="mode_vault">04 Leaks Vault</button>
+      </nav>
+
+      <div class="top-controls">
+        <label class="pov-control" for="global-pov-select">
+          <span class="pov-label-text" data-i18n="pov_label">Lens</span>
+          <select id="global-pov-select" class="top-select">
+            <option value="neutral" data-i18n="pov_neutral">Neutral</option>
+            <option value="conceptzia" data-i18n="pov_conceptzia">Conceptzia</option>
+            <option value="tech_neglect" data-i18n="pov_tech_neglect">Tech Neglect</option>
+            <option value="anomalies_accountability" data-i18n="pov_anomalies">Anomalies</option>
+          </select>
+        </label>
+
+        <div id="ui-mode-toggle" class="ui-mode-toggle" role="group" aria-label="Interface mode">
+          <button class="ui-mode-btn active" data-ui-mode="brief" type="button" aria-pressed="true" data-i18n="ui_mode_brief">Brief</button>
+          <button class="ui-mode-btn" data-ui-mode="expert" type="button" aria-pressed="false" data-i18n="ui_mode_expert">Expert</button>
+        </div>
+
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="ar" type="button" aria-label="العربية">AR</button>
+          <button class="lang-btn" data-lang="he" type="button" aria-label="עברית">HE</button>
+          <button class="lang-btn active" data-lang="en" type="button" aria-label="English">EN</button>
+        </div>
+
+        <button id="btn-theme-toggle" class="top-btn" type="button" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="10" cy="10" r="4"/>
+            <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4"/>
+          </svg>
+          <span id="theme-toggle-label" class="top-btn-label" data-i18n="theme_paper">Archival Paper</span>
+        </button>
+
+        <div class="top-utils">
+          <button id="btn-open-search" class="top-btn" type="button" aria-label="Search">
+            <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="9" cy="9" r="6"/>
+              <path d="M13.5 13.5L17.5 17.5"/>
+            </svg>
+            <kbd class="kbd-hint mono" data-i18n="search_shortcut">Ctrl+K</kbd>
+          </button>
+
+          <button id="btn-open-pinboard" class="top-btn" type="button" aria-label="Pinboard">
+            <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M6 3h8v14l-4-2.8L6 17V3z"/>
+            </svg>
+            <span class="top-btn-label" data-i18n="pinboard_btn">Pinboard</span>
+            <span id="pinboard-count-badge" class="cmd-count mono">0</span>
+          </button>
+
+          <button id="btn-open-export" class="top-btn" type="button" aria-label="Export">
+            <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M10 3v9M6.5 8.5L10 12l3.5-3.5M4 15.5h12"/>
+            </svg>
+            <span class="top-btn-label" data-i18n="export_btn">Export</span>
+          </button>
+
+          <button id="btn-copy-permalink" class="top-btn top-btn-icon-only" type="button" aria-label="Copy permalink">
+            <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M8.5 11.5l3-3M7 13l-1.5 1.5a2.5 2.5 0 01-3.5-3.5L3.5 9.5M13 7l1.5-1.5a2.5 2.5 0 013.5 3.5L16.5 10.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Expert Forensic Telemetry Strip & Provenance Multi-Filter (visible in body.ui-expert) -->
+  <div id="expert-telemetry-bar" class="expert-telemetry-bar no-print" aria-label="Forensic telemetry and provenance filter">
+    <div id="expert-telemetry-metrics" class="expert-telemetry-metrics mono"></div>
+    <div id="expert-provenance-filters" class="expert-provenance-filters" role="group" aria-label="Provenance multi-filter">
+      <button type="button" class="prov-chip active" data-prov-tag="all" aria-pressed="true" data-i18n="filter_provenance_all">All</button>
+      <button type="button" class="prov-chip" data-prov-tag="official" aria-pressed="false" data-i18n="badge_official">Official</button>
+      <button type="button" class="prov-chip" data-prov-tag="investigative" aria-pressed="false" data-i18n="badge_investigative">Investigative</button>
+      <button type="button" class="prov-chip" data-prov-tag="disputed" aria-pressed="false" data-i18n="badge_disputed">Disputed</button>
+      <button type="button" class="prov-chip" data-prov-tag="undisclosed" aria-pressed="false" data-i18n="badge_undisclosed">Undisclosed</button>
+      <button type="button" class="prov-chip" data-prov-tag="counterfactual" aria-pressed="false" data-i18n="badge_counterfactual">Counterfactual</button>
+    </div>
+  </div>
+
+  <!-- Print-only Archival Masthead -->
+  <div class="print-masthead">
+    <h2 id="print-title" class="print-title"></h2>
+    <p id="print-subtitle" class="print-subtitle"></p>
+    <p class="print-meta" data-i18n="methodology_note"></p>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SHARED PERSISTENT 3D STAGE VIEWPORT (Re-parented cleanly across 01/02) -->
+  <!-- =================================================================== -->
+  <div id="scene-3d-archive-pool" class="hidden" aria-hidden="true">
+    <div id="scene-3d-viewport" class="scene-3d-viewport">
+      <div id="scene-3d-stage" class="scene-3d-stage" aria-label="Interactive 3D Gaza perimeter stage"></div>
+
+      <div class="stage-overlay-controls no-print">
+        <details id="scene-layers-details" class="stage-layers-menu">
+          <summary class="stage-chip-btn" data-i18n="layer3d_title">3D Scene Layers</summary>
+          <div class="stage-layers-panel">
+            <label class="stage-layer-check">
+              <input type="checkbox" data-layer3d="subterranean" checked />
+              <span data-i18n="layer3d_subterranean">Subterranean Wall</span>
+            </label>
+            <label class="stage-layer-check">
+              <input type="checkbox" data-layer3d="surface" checked />
+              <span data-i18n="layer3d_surface">Surface Fence &amp; Towers</span>
+            </label>
+            <label class="stage-layer-check">
+              <input type="checkbox" data-layer3d="c4i" checked />
+              <span data-i18n="layer3d_c4i">C4I Communications</span>
+            </label>
+            <label class="stage-layer-check">
+              <input type="checkbox" data-layer3d="forces" checked />
+              <span data-i18n="layer3d_forces">Forces &amp; Bases</span>
+            </label>
+            <label class="stage-layer-check">
+              <input type="checkbox" data-layer3d="anomalies" checked />
+              <span data-i18n="layer3d_anomalies">Anomalies &amp; Alerts</span>
+            </label>
+          </div>
+        </details>
+
+        <button id="btn-scene-reset-camera" class="stage-chip-btn" type="button" data-i18n="scene_reset_camera">Reset Camera</button>
+        <button id="btn-resume-guided" class="stage-chip-btn stage-chip-accent hidden" type="button" data-i18n="story_resume_guided">Resume Guided Story</button>
+      </div>
+
+      <div class="stage-bottom-hint no-print">
+        <span data-i18n="scene_orbit_hint">Drag to orbit • Scroll to zoom • Click pins</span>
+      </div>
+    </div>
+
+    <!-- Shared Live 3D Counterfactual Scenario & 4-Variable Bar (Re-parented into Mode 2 & Mode 1 Free-Explore) -->
+    <div id="sim3d-bar" class="sim3d-bar no-print" role="region" aria-label="Live 3D counterfactual simulator">
+      <div class="sim3d-controls-row">
+        <div class="sim3d-presets" role="group" aria-label="Scenario preset">
+          <button class="sim3d-preset-btn active" data-sim3d-preset="oct7_actual" type="button" aria-pressed="true" data-i18n="sim3d_preset_oct7">Oct 7 Actual</button>
+          <button class="sim3d-preset-btn" data-sim3d-preset="normal_2021" type="button" aria-pressed="false" data-i18n="sim3d_preset_normal">Normal Day 2021</button>
+          <button class="sim3d-preset-btn" data-sim3d-preset="march_2018" type="button" aria-pressed="false" data-i18n="sim3d_preset_2018">2018 High-Alert</button>
+        </div>
+        <div class="sim3d-vars-group">
+          <div class="sim3d-vars" role="group" aria-label="Counterfactual defense toggles">
+            <button class="sim3d-var-btn" data-sim3d-var="v1_troops" type="button" aria-pressed="false" data-i18n="sim3d_var_troops">V1 Troops ×2</button>
+            <button class="sim3d-var-btn" data-sim3d-var="v4_cuas" type="button" aria-pressed="false" data-i18n="sim3d_var_cuas">V4 Tower C-UAS</button>
+            <button class="sim3d-var-btn" data-sim3d-var="v3_balloon" type="button" aria-pressed="false" data-i18n="sim3d_var_balloon">V3 SkyStar On</button>
+            <button class="sim3d-var-btn" data-sim3d-var="v8_iaf" type="button" aria-pressed="false" data-i18n="sim3d_var_iaf">V8 South IAF</button>
+          </div>
+          <span id="sim3d-cf-badge" class="sim3d-cf-badge hidden" data-i18n="sim3d_counterfactual_tag">Structural Counterfactual</span>
+        </div>
+      </div>
+      <div id="sim3d-outcome-strip" class="sim3d-outcome-strip" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main id="app-main" class="app-main">
+
+    <!-- ================================================================= -->
+    <!-- MODE 01: WATCH 3D STORY (4 STAGES / 15 SCROLLYTELLING STEPS)      -->
+    <!-- ================================================================= -->
+    <section id="mode-story-panel" class="mode-panel active" role="tabpanel" aria-labelledby="btn-mode-story">
+      <div class="story-workspace">
+        <div class="story-narrative-col">
+          <div id="story-steps-container" class="story-steps-host"></div>
+        </div>
+        <aside class="story-stage-col" aria-label="Sticky 3D forensic stage and live analytical HUD">
+          <div class="story-stage-topbar">
+            <div id="story-hud-container" class="story-hud-host"></div>
+            <div class="story-stage-actions no-print">
+              <div id="story-dissection-toggle" class="stage-map-seg hidden" role="group" aria-label="Stage view mode">
+                <button class="stage-seg-btn active" data-stage-view="dissection" type="button" aria-pressed="true" data-i18n="stage_view_dissection">Engineering Dissection</button>
+                <button class="stage-seg-btn" data-stage-view="map" type="button" aria-pressed="false" data-i18n="stage_view_map">Satellite Map View</button>
+              </div>
+              <div id="story-map-style-seg" class="stage-map-seg" role="group" aria-label="Map style">
+                <button class="stage-seg-btn" data-map-style="carto" type="button" aria-pressed="false" data-i18n="map_style_carto">Map</button>
+                <button class="stage-seg-btn active" data-map-style="satellite" type="button" aria-pressed="true" data-i18n="map_style_satellite">Satellite</button>
+              </div>
+            </div>
+          </div>
+          <div id="story-sim3d-slot" class="sim3d-slot hidden"></div>
+          <div id="story-stage-slot" class="stage-slot stage-slot-story">
+            <div id="story-dissection-overlay" class="story-dissection-overlay hidden" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+      <div id="story-transport-container" class="story-transport-bar no-print"></div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MODE 02: INTERACTIVE EVIDENCE GRAPH & FREE 3D + 22-TICK SCRUBBER  -->
+    <!-- ================================================================= -->
+    <section id="mode-graph-panel" class="mode-panel" role="tabpanel" aria-labelledby="btn-mode-graph">
+      <div class="graph-mode-header no-print">
+        <div class="graph-mode-heading">
+          <h2 class="editorial-section-title" data-i18n="graph_title">Interactive Evidence Connection Graph</h2>
+        </div>
+        <div class="graph-header-controls">
+          <div class="stage-map-seg" role="group" aria-label="Map style">
+            <button class="stage-seg-btn" data-map-style="carto" type="button" aria-pressed="false" data-i18n="map_style_carto">Map</button>
+            <button class="stage-seg-btn active" data-map-style="satellite" type="button" aria-pressed="true" data-i18n="map_style_satellite">Satellite</button>
+          </div>
+          <div class="graph-layout-switcher" role="group" aria-label="Workspace layout">
+            <button class="seg-item active" data-graph-layout="split" type="button" data-i18n="graph_filter_all">All Nodes</button>
+            <button class="seg-item" data-graph-layout="graph-only" type="button" data-i18n="graph_title">Evidence Graph</button>
+            <button class="seg-item" data-graph-layout="scene-only" type="button" data-i18n="layer3d_title">3D Scene</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="graph-workspace" class="graph-workspace layout-split">
+        <div class="graph-primary-col">
+          <div id="evidence-graph-container" class="graph-stage-host"></div>
+          <aside id="evidence-detail-panel" class="graph-detail-host"></aside>
+        </div>
+        <div class="graph-3d-col">
+          <div id="graph-sim3d-slot" class="sim3d-slot"></div>
+          <div id="graph-stage-slot" class="stage-slot stage-slot-graph"></div>
+        </div>
+      </div>
+
+      <div class="graph-tick-bar no-print">
+        <div class="graph-tick-controls">
+          <button id="btn-graph-play" class="btn btn-primary btn-sm" type="button">
+            <span id="graph-play-label" data-i18n="sim_play">Play</span>
+          </button>
+          <button id="btn-graph-prev" class="btn btn-ghost btn-sm" type="button" data-i18n="sim_prev">Previous</button>
+          <button id="btn-graph-next" class="btn btn-ghost btn-sm" type="button" data-i18n="sim_next">Next</button>
+          <span id="graph-tick-phase" class="phase-pill"></span>
+          <span id="graph-tick-time" class="time-readout mono" dir="ltr">21:00</span>
+          <span id="graph-tick-counter" class="tick-counter mono" dir="ltr">1 / 22</span>
+        </div>
+        <div class="graph-tick-scrubber-row">
+          <input id="graph-tick-slider" type="range" min="0" max="21" value="0" step="1" aria-label="Oct 7 timeline scrubber" />
+          <div id="graph-tick-title" class="graph-tick-summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MODE 03: FULL RESEARCH DOSSIER (ALL 6 ARCHIVE WORKBENCH TABS)     -->
+    <!-- ================================================================= -->
+    <section id="mode-dossier-panel" class="mode-panel" role="tabpanel" aria-labelledby="btn-mode-dossier">
+      <div class="container dossier-container">
+        <div class="dossier-masthead">
+          <div class="dossier-masthead-copy">
+            <h2 id="dossier-title" class="dossier-heading"></h2>
+            <p id="app-subtitle" class="dossier-subtitle"></p>
+            <p class="methodology-strip" data-i18n="methodology_note"></p>
+          </div>
+          <div class="dossier-meta-updated mono" id="app-meta-updated">2026-12-05</div>
+        </div>
+
+        <div class="dossier-chrome no-print">
+          <nav class="primary-nav" aria-label="Dossier sections">
+            <div class="nav-tabs" role="tablist">
+              <button class="nav-tab active" role="tab" aria-selected="true" aria-controls="tab-models" data-tab="models" type="button">
+                <span class="tab-code mono">01</span>
+                <span data-i18n="tab_models"></span>
+              </button>
+              <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-sim" data-tab="sim" type="button">
+                <span class="tab-code mono">02</span>
+                <span data-i18n="tab_sim"></span>
+              </button>
+              <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-lab" data-tab="lab" type="button">
+                <span class="tab-code mono">03</span>
+                <span data-i18n="tab_lab"></span>
+              </button>
+              <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-warnings" data-tab="warnings" type="button">
+                <span class="tab-code mono">04</span>
+                <span data-i18n="tab_warnings"></span>
+              </button>
+              <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-compare" data-tab="compare" type="button">
+                <span class="tab-code mono">05</span>
+                <span data-i18n="tab_compare"></span>
+              </button>
+              <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-contractors" data-tab="contractors" type="button">
+                <span class="tab-code mono">06</span>
+                <span data-i18n="tab_contractors"></span>
+              </button>
+              <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-commanders" data-tab="commanders" type="button">
+                <span class="tab-code mono">07</span>
+                <span data-i18n="dossier_tab_commanders">Commanders &amp; Turgeman</span>
+              </button>
+              <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-corporate" data-tab="corporate" type="button">
+                <span class="tab-code mono">08</span>
+                <span data-i18n="dossier_tab_corporate">Corporate &amp; TASE</span>
+              </button>
+              <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-energy" data-tab="energy" type="button">
+                <span class="tab-code mono">09</span>
+                <span data-i18n="dossier_tab_energy">Energy &amp; Corridors</span>
+              </button>
+            </div>
+          </nav>
+
+          <div class="epistemic-bar">
+            <div class="epistemic-filter-group">
+              <span class="epistemic-bar-label" data-i18n="epistemic_filter_label"></span>
+              <div id="global-epistemic-filter" class="seg-group" role="group" aria-label="Epistemic filter">
+                <button class="seg-item active" data-ep-scope="all" type="button" data-i18n="epistemic_all"></button>
+                <button class="seg-item" data-ep-scope="official" type="button" data-i18n="epistemic_official_only"></button>
+                <button class="seg-item" data-ep-scope="verified" type="button" data-i18n="epistemic_verified"></button>
+                <button class="seg-item" data-ep-scope="contested" type="button" data-i18n="epistemic_contested"></button>
+              </div>
+            </div>
+            <div id="epistemic-legend-bar" class="epistemic-legend-items"></div>
+          </div>
+        </div>
+
+        <!-- TAB 1: DEFENSE ENGINEERING MODELS GALLERY -->
+        <section id="tab-models" class="tab-panel active" role="tabpanel">
+          <div class="model-subtabs no-print" role="tablist">
+            <button class="model-subtab active" data-model="iron_wall" role="tab" aria-selected="true" type="button">
+              <span class="subtab-label" data-i18n="model_iron_wall"></span>
+            </button>
+            <button class="model-subtab" data-model="defense_dome" role="tab" aria-selected="false" type="button">
+              <span class="subtab-label" data-i18n="model_defense_dome"></span>
+            </button>
+            <button class="model-subtab" data-model="zikim_maritime" role="tab" aria-selected="false" type="button">
+              <span class="subtab-label" data-i18n="model_zikim"></span>
+            </button>
+            <button class="model-subtab" data-model="c4i_chain" role="tab" aria-selected="false" type="button">
+              <span class="subtab-label" data-i18n="model_c4i"></span>
+            </button>
+            <button class="model-subtab" data-model="asymmetry_visual" role="tab" aria-selected="false" type="button">
+              <span class="subtab-label" data-i18n="model_asymmetry"></span>
+            </button>
+            <button class="model-subtab" data-model="trophy_top_attack" role="tab" aria-selected="false" type="button">
+              <span class="subtab-label" data-i18n="model_trophy"></span>
+            </button>
+            <button class="model-subtab" data-model="decision_secrecy_funnel" role="tab" aria-selected="false" type="button">
+              <span class="subtab-label" data-i18n="model_funnel">07. Decision &amp; Secrecy Funnel</span>
+            </button>
+          </div>
+
+          <div id="model-header-info" class="editorial-header-block"></div>
+          <div id="model-controls-bar" class="model-controls-bar no-print"></div>
+
+          <div class="observatory-split">
+            <div class="stage-column">
+              <div id="model-stage-container" class="stage-surface"></div>
+            </div>
+            <aside class="inspector-column">
+              <div id="model-inspector-panel" class="inspector-surface"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 2: OCT 7 SIMULATION THEATER (12 SECTORS) -->
+        <section id="tab-sim" class="tab-panel" role="tabpanel">
+          <div class="transport-strip">
+            <div class="transport-top-row">
+              <div class="transport-buttons no-print">
+                <button id="btn-play-pause" class="btn btn-primary" type="button">
+                  <span id="play-pause-icon" class="mono" aria-hidden="true">[&gt;]</span>
+                  <span id="play-pause-label" data-i18n="sim_play"></span>
+                </button>
+                <button id="btn-prev-tick" class="btn btn-secondary" type="button" data-i18n="sim_prev"></button>
+                <button id="btn-next-tick" class="btn btn-secondary" type="button" data-i18n="sim_next"></button>
+                <button id="btn-reset-tick" class="btn btn-ghost" type="button" data-i18n="sim_reset"></button>
+                <label class="speed-control" for="select-play-speed">
+                  <span data-i18n="sim_speed"></span>
+                  <select id="select-play-speed" class="select-input mono">
+                    <option value="2600">0.5x</option>
+                    <option value="1600" selected>1.0x</option>
+                    <option value="950">1.5x</option>
+                  </select>
+                </label>
+              </div>
+              <div class="transport-readout">
+                <span id="current-tick-phase" class="phase-pill"></span>
+                <span id="current-tick-time" class="time-readout mono" dir="ltr">21:00</span>
+                <span id="current-tick-counter" class="tick-counter mono" dir="ltr">1 / 22</span>
+              </div>
+            </div>
+
+            <div class="scrubber-wrap no-print">
+              <input id="tick-slider" type="range" min="0" max="21" value="0" step="1" aria-label="Timeline scrubber" />
+              <div id="phase-jump-pills" class="phase-jump-pills"></div>
+            </div>
+
+            <div class="health-strip-header">
+              <span class="health-strip-title" data-i18n="sim_layers_title"></span>
+            </div>
+            <div id="layer-health-strip" class="layer-health-grid"></div>
+          </div>
+
+          <div class="theater-grid">
+            <div class="theater-map-col">
+              <div class="stage-surface map-surface">
+                <div class="map-toolbar no-print">
+                  <label class="toggle-chip" for="toggle-march-camps">
+                    <input id="toggle-march-camps" type="checkbox" />
+                    <span data-i18n="sim_show_camps"></span>
+                  </label>
+                  <div class="map-status-legend">
+                    <span class="legend-dot-item"><i class="swatch-bar swatch-green"></i><span data-i18n="status_holding"></span></span>
+                    <span class="legend-dot-item"><i class="swatch-bar swatch-amber"></i><span data-i18n="status_alert"></span></span>
+                    <span class="legend-dot-item"><i class="swatch-bar swatch-red"></i><span data-i18n="status_breached"></span></span>
+                    <span class="legend-dot-item"><i class="swatch-bar swatch-blue"></i><span data-i18n="status_relief"></span></span>
+                  </div>
+                </div>
+                <div id="theater-map-container" class="svg-stage-wrap"></div>
+              </div>
+
+              <div class="sector-selector-strip">
+                <div id="theater-sector-selector" class="sector-selector-groups"></div>
+              </div>
+            </div>
+
+            <aside class="theater-inspector-col">
+              <div id="theater-tick-inspector" class="inspector-surface tick-inspector"></div>
+              <div id="theater-sector-inspector" class="inspector-surface sector-inspector"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 3: COUNTERFACTUAL & FAULT-TREE LAB -->
+        <section id="tab-lab" class="tab-panel" role="tabpanel">
+          <div class="epistemic-boundary-banner" role="note">
+            <div class="boundary-head">
+              <span class="badge badge-official" data-i18n="badge_official"></span>
+              <span class="boundary-vs mono">/</span>
+              <span class="badge badge-counterfactual" data-i18n="badge_counterfactual"></span>
+              <strong class="boundary-title" data-i18n="lab_banner_title"></strong>
+            </div>
+            <p class="boundary-text" data-i18n="lab_banner_text"></p>
+          </div>
+
+          <div class="subsection-head">
+            <h3 class="subsection-title" data-i18n="lab_presets_title"></h3>
+          </div>
+          <div id="lab-presets-grid" class="presets-grid"></div>
+          <div id="lab-preset-detail" class="preset-detail-strip"></div>
+
+          <div class="lab-analytics-grid">
+            <div class="analytics-pane">
+              <div class="pane-header-row">
+                <h4 class="pane-title" data-i18n="lab_kpi_title"></h4>
+                <div id="lab-composite-score" class="composite-score-box"></div>
+              </div>
+              <div id="lab-gauges-grid" class="gauges-list"></div>
+            </div>
+
+            <div class="analytics-pane">
+              <div class="pane-header-row">
+                <h4 class="pane-title" data-i18n="lab_fault_nodes_title"></h4>
+                <button id="btn-clear-fault-filter" class="btn btn-ghost btn-sm hidden" type="button" data-i18n="filter_all"></button>
+              </div>
+              <div id="lab-fault-tree-bar" class="fault-tree-chips"></div>
+            </div>
+          </div>
+
+          <div class="subsection-head">
+            <h3 class="subsection-title" data-i18n="lab_vars_title"></h3>
+          </div>
+          <div class="controls-strip no-print">
+            <div id="lab-var-cat-pills" class="filter-pills"></div>
+            <div class="lab-var-actions">
+              <span id="lab-active-var-count" class="count-badge mono">0 / 14</span>
+              <button id="btn-lab-reset" class="btn btn-secondary btn-sm" type="button" data-i18n="var_reset_all"></button>
+            </div>
+          </div>
+
+          <div id="lab-variables-grid" class="variables-grid"></div>
+        </section>
+
+        <!-- TAB 4: WARNINGS & FORENSIC ANOMALIES -->
+        <section id="tab-warnings" class="tab-panel" role="tabpanel">
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="warnings_title"></h3>
+              <span id="warnings-count-badge" class="count-badge mono"></span>
+            </div>
+            <div class="filter-bar no-print">
+              <input id="warnings-search" class="search-input" type="search" aria-label="Filter intelligence warnings" data-i18n-placeholder="search_placeholder" />
+              <div id="warnings-cat-pills" class="filter-pills"></div>
+            </div>
+            <div id="warnings-timeline-list" class="warnings-timeline"></div>
+          </div>
+
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="exposed_title"></h3>
+            </div>
+            <div id="exposed-hidden-table" class="table-wrap"></div>
+          </div>
+
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="anomalies_title"></h3>
+              <span id="anomalies-count-badge" class="count-badge mono"></span>
+            </div>
+            <div class="filter-bar no-print">
+              <div id="anomalies-cat-pills" class="filter-pills"></div>
+            </div>
+            <div id="anomalies-grid" class="anomalies-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: 2018 VS 2023 & FULL TECH STACK -->
+        <section id="tab-compare" class="tab-panel" role="tabpanel">
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="compare_title"></h3>
+            </div>
+            <div id="comparison-2018-2023-table" class="table-wrap"></div>
+          </div>
+
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="casualty_ledger_title"></h3>
+            </div>
+            <div id="march-casualty-ledger" class="ledger-grid"></div>
+          </div>
+
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="tech_stack_title"></h3>
+              <span id="tech-stack-count-badge" class="count-badge mono"></span>
+            </div>
+            <div class="filter-bar no-print">
+              <input id="tech-stack-search" class="search-input" type="search" aria-label="Filter Israeli tech stack" data-i18n-placeholder="tech_search_placeholder" />
+              <div id="tech-stack-layer-pills" class="filter-pills"></div>
+            </div>
+            <div id="tech-stack-grid" class="tech-stack-grid"></div>
+          </div>
+
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="asymmetry_title"></h3>
+            </div>
+            <div id="asymmetry-matrix-table" class="table-wrap"></div>
+
+            <div class="subsection-head subsection-head-spaced">
+              <h4 class="subsection-subtitle" data-i18n="seized_title"></h4>
+            </div>
+            <div id="seized-weapons-grid" class="seized-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: CONTRACTORS, SITE 512, NDAA & INTERPRETIVE SCHOOLS -->
+        <section id="tab-contractors" class="tab-panel" role="tabpanel">
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="contractors_title"></h3>
+              <span id="contractors-count-badge" class="count-badge mono"></span>
+            </div>
+            <div class="filter-bar no-print">
+              <input id="contractors-search" class="search-input" type="search" aria-label="Filter contractors and facilities" data-i18n-placeholder="contractors_search" />
+              <div id="contractors-role-pills" class="filter-pills"></div>
+              <div id="contractors-epistemic-pills" class="filter-pills"></div>
+            </div>
+            <div id="contractors-grid" class="contractors-grid"></div>
+          </div>
+
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="ndaa_title"></h3>
+            </div>
+            <div class="ndaa-section">
+              <div id="ndaa-summary-kpis" class="ndaa-kpis"></div>
+              <div id="ndaa-chart-container" class="ndaa-chart-wrap"></div>
+              <p id="ndaa-footnote" class="section-footnote"></p>
+            </div>
+          </div>
+
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="intl_supply_title"></h3>
+            </div>
+            <div id="international-supply-grid" class="supply-grid"></div>
+          </div>
+
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="schools_title"></h3>
+            </div>
+            <div class="neutrality-note" data-i18n="schools_disclaimer"></div>
+            <div id="interpretive-schools-grid" class="schools-grid"></div>
+          </div>
+
+          <div class="subsection-block">
+            <div class="subsection-head">
+              <h3 class="subsection-title" data-i18n="audits_title"></h3>
+            </div>
+            <div id="audits-list" class="audits-grid"></div>
+
+            <div class="subsection-head subsection-head-spaced">
+              <h4 class="subsection-subtitle" data-i18n="quotes_title"></h4>
+            </div>
+            <div id="officer-quotes-grid" class="quotes-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: COMMANDERS & TURGEMAN REVIEW PANEL -->
+        <section id="tab-commanders" class="tab-panel" role="tabpanel">
+          <div id="commanders-panel-content" class="v7-dossier-stack"></div>
+        </section>
+
+        <!-- TAB 8: CORPORATE, US PRIMES & LOCAL TASE FIRMS -->
+        <section id="tab-corporate" class="tab-panel" role="tabpanel">
+          <div id="corporate-panel-content" class="v7-dossier-stack"></div>
+        </section>
+
+        <!-- TAB 9: ENERGY, OFFSHORE LICENSES & CORRIDORS -->
+        <section id="tab-energy" class="tab-panel" role="tabpanel">
+          <div id="energy-panel-content" class="v7-dossier-stack"></div>
+        </section>
+
+        <footer class="dossier-footer no-print">
+          <span id="footer-title" data-i18n="app_title"></span>
+          <span class="mono">AR • HE • EN</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MODE 04: CLASSIFIED CABLES, LEAKS VAULT & STAND-DOWN AUDIT        -->
+    <!-- ================================================================= -->
+    <section id="mode-vault-panel" class="mode-panel" role="tabpanel" aria-labelledby="btn-mode-vault">
+      <div id="leaks-vault-container" class="leaks-vault-host"></div>
+    </section>
+
+  </main>
+
+  <!-- Split Forensic Inspector Drawer (Expert UI) -->
+  <aside id="expert-drawer" class="expert-drawer hidden no-print" aria-hidden="true" role="complementary" aria-labelledby="expert-drawer-title">
+    <div class="expert-drawer-head">
+      <div class="expert-drawer-title-wrap">
+        <span id="expert-drawer-kicker" class="expert-drawer-kicker mono"></span>
+        <h3 id="expert-drawer-title" class="expert-drawer-title" data-i18n="drawer_title_default">Forensic Inspector</h3>
+      </div>
+      <div class="expert-drawer-actions">
+        <button id="btn-drawer-permalink" class="btn btn-ghost btn-sm" type="button" data-i18n="copy_permalink">Copy Permalink</button>
+        <button id="btn-drawer-open-full" class="btn btn-secondary btn-sm" type="button" data-i18n="drawer_open_full">Open Full Tab</button>
+        <button id="btn-drawer-close" class="btn btn-ghost btn-sm" type="button" data-i18n="drawer_close">Close</button>
+      </div>
+    </div>
+    <div id="expert-drawer-body" class="expert-drawer-body"></div>
+  </aside>
+
+  <!-- =================================================================== -->
+  <!-- NATIVE DIALOG MODALS & PINBOARD DRAWER                              -->
+  <!-- =================================================================== -->
+
+  <!-- 1. Global Cross-Dataset Search Modal (Ctrl+K) -->
+  <dialog id="modal-search" class="editorial-dialog modal-search-dialog no-print" aria-labelledby="search-modal-heading">
+    <div class="dialog-surface">
+      <div class="modal-header">
+        <h3 id="search-modal-heading" data-i18n="search_modal_title"></h3>
+        <button class="btn btn-ghost btn-sm" data-close-modal="modal-search" type="button" data-i18n="close_btn"></button>
+      </div>
+      <div class="search-modal-input-row">
+        <input id="global-search-input" class="search-input search-input-lg" type="search" autocomplete="off" aria-label="Search across all datasets" data-i18n-placeholder="search_placeholder" />
+        <span id="global-search-count" class="count-badge mono">0</span>
+      </div>
+      <div id="global-search-results" class="search-results-list"></div>
+    </div>
+  </dialog>
+
+  <!-- 2. Offline Exporters Modal -->
+  <dialog id="modal-export" class="editorial-dialog modal-export-dialog no-print" aria-labelledby="export-modal-heading">
+    <div class="dialog-surface">
+      <div class="modal-header">
+        <div>
+          <h3 id="export-modal-heading" data-i18n="export_modal_title"></h3>
+          <p class="modal-sub" data-i18n="export_subtitle"></p>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-close-modal="modal-export" type="button" data-i18n="close_btn"></button>
+      </div>
+      <div class="export-grid">
+        <button class="export-action-row" data-export-action="md_pinned" type="button">
+          <span class="export-fmt mono">MD</span>
+          <span class="export-label" data-i18n="export_md_pinned"></span>
+        </button>
+        <button class="export-action-row" data-export-action="md_full" type="button">
+          <span class="export-fmt mono">MD</span>
+          <span class="export-label" data-i18n="export_md_full"></span>
+        </button>
+        <button class="export-action-row" data-export-action="json_full" type="button">
+          <span class="export-fmt mono">JSON</span>
+          <span class="export-label" data-i18n="export_json_full"></span>
+        </button>
+        <button class="export-action-row" data-export-action="print_pdf" type="button">
+          <span class="export-fmt mono">PDF</span>
+          <span class="export-label" data-i18n="export_print_pdf"></span>
+        </button>
+        <button class="export-action-row" data-export-action="csv_sectors" type="button">
+          <span class="export-fmt mono">CSV</span>
+          <span class="export-label" data-i18n="export_csv_sectors"></span>
+        </button>
+        <button class="export-action-row" data-export-action="csv_warnings" type="button">
+          <span class="export-fmt mono">CSV</span>
+          <span class="export-label" data-i18n="export_csv_warnings"></span>
+        </button>
+        <button class="export-action-row" data-export-action="csv_variables" type="button">
+          <span class="export-fmt mono">CSV</span>
+          <span class="export-label" data-i18n="export_csv_variables"></span>
+        </button>
+        <button class="export-action-row" data-export-action="csv_contractors" type="button">
+          <span class="export-fmt mono">CSV</span>
+          <span class="export-label" data-i18n="export_csv_contractors"></span>
+        </button>
+        <button class="export-action-row" data-export-action="csv_ndaa" type="button">
+          <span class="export-fmt mono">CSV</span>
+          <span class="export-label" data-i18n="export_csv_ndaa"></span>
+        </button>
+        <button class="export-action-row" data-export-action="csv_tech" type="button">
+          <span class="export-fmt mono">CSV</span>
+          <span class="export-label" data-i18n="export_csv_tech"></span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. Native Slide-Over Evidence Pinboard & Field Notes Dialog -->
+  <dialog id="drawer-pinboard" class="editorial-dialog pinboard-dialog no-print" aria-labelledby="pinboard-heading">
+    <div class="dialog-surface pinboard-surface">
+      <div class="drawer-header">
+        <div>
+          <h3 id="pinboard-heading" data-i18n="pinboard_title"></h3>
+          <span id="pinboard-drawer-meta" class="mono drawer-meta">0</span>
+        </div>
+        <div class="drawer-header-actions">
+          <button id="btn-export-pinned-quick" class="btn btn-secondary btn-sm" type="button" data-i18n="export_md_pinned"></button>
+          <button id="btn-clear-pinboard" class="btn btn-ghost btn-sm" type="button" data-i18n="pinboard_clear"></button>
+          <button id="btn-close-pinboard" class="btn btn-ghost btn-sm" type="button" data-i18n="close_btn"></button>
+        </div>
+      </div>
+      <div id="pinboard-items-list" class="drawer-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Offline Script Bundle: Three.js + Trilingual Datasets + Engines -->
+  <script src="vendor/three.min.js?v=8"></script>
+  <script src="data/i18n-ui.js?v=8"></script>
+  <script src="data/data-ar.js?v=8"></script>
+  <script src="data/data-en.js?v=8"></script>
+  <script src="data/data-he.js?v=8"></script>
+  <script src="assets/gaza-basemaps.js?v=8"></script>
+  <script src="scene-3d.js?v=8"></script>
+  <script src="story-engine.js?v=8"></script>
+  <script src="evidence-graph.js?v=8"></script>
+  <script src="leaks-vault.js?v=8"></script>
+  <script src="models-renderer.js?v=8"></script>
+  <script src="researcher-tools.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+
+  <!--
+    ARCHIVE_SEAL :: COORD 30.9869N 34.4961E :: 06:29 :: LAYER-2 (HEX -> REV -> B64)
+    3d3443685a7259326d69397059484c327a69647059545932677359326e69747259485932675959326e6939675a4443685a6a4b32677749324c6d3970596e4c32786939725944537359664b3276694e72595459326e694e49476d39675a72593267555932456d4e4955436f3467634b32776939685a44536f59664b3278694e695a4469685a6a59324b6d39675a725932786964685a504b32456d39705972674c4d565551534e56536749315447424355424a465667454549544630566751565367514a67694443524d565553494e464942426955465a56524f427955426446494d7855515842535249524649754d5653495246494535555349566b5167556b554664464954355551446c6b554631555167554553557051587a7379515556464935496a4f324144497638434946466a4e35516a4c304d44494f6c6a4e346b6a4c774d7a57
+  -->
+</body>
+</html>
